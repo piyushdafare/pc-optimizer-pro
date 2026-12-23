@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="PC Optimizer Pro logo">
+  <rect x="0" y="0" width="512" height="512" rx="108" ry="108" fill="#0D0F12"/>
+  <rect x="4" y="4" width="504" height="504" rx="104" ry="104" fill="none" stroke="#1F2630" stroke-width="6"/>
+  <polygon points="274.64,106.91 173.47,274.64 253.34,274.64 232.04,407.76 335.87,237.36 256.00,237.36" fill="#0A84FF"/>
+  <circle cx="343.86" cy="338.53" r="44.73" fill="#30D158"/>
+</svg>

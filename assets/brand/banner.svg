@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 300" width="620" height="300" role="img" aria-label="PC Optimizer Pro banner">
+  <rect x="0" y="0" width="620" height="300" rx="40" ry="40" fill="#0D0F12"/>
+  <rect x="2" y="2" width="616" height="296" rx="38" ry="38" fill="none" stroke="#1F2630" stroke-width="3"/>
+  <polygon points="122.44,98.48 87.48,156.44 115.08,156.44 107.72,202.44 143.60,143.56 116.00,143.56" fill="#0A84FF"/>
+  <circle cx="146.36" cy="178.52" r="15.46" fill="#30D158"/>
+  <text x="196" y="164" fill="#F3F4F6" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="46" font-weight="600" letter-spacing="-0.5" textLength="380" lengthAdjust="spacingAndGlyphs">PC Optimizer Pro</text>
+</svg>

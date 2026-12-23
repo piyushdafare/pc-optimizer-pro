@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">PC Optimizer Pro</string>
+    <string name="tab_overview">Overview</string>
+    <string name="tab_storage">Storage</string>
+    <string name="tab_media">Media</string>
+    <string name="tab_battery">Battery</string>
+    <string name="tab_pc_deck">PC Deck</string>
+</resources>
