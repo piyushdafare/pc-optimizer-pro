@@ -362,7 +362,7 @@ mod tests {
         assert_eq!(recent.len(), 1);
         assert_eq!(recent[0].id, e2.id);
 
-        let _ = fs::remove_dir_all(path.parent().unwrap().parent().unwrap());
+        let _ = fs::remove_dir_all(path.parent().unwrap());
     }
 
     #[test]
@@ -391,6 +391,6 @@ mod tests {
             AuditError::IntegrityViolation { line: 1, .. }
         ));
 
-        let _ = fs::remove_dir_all(path.parent().unwrap().parent().unwrap());
+        let _ = fs::remove_dir_all(path.parent().unwrap());
     }
 }
