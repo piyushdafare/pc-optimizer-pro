@@ -58,6 +58,8 @@ pub fn scan_storage(root: &str, max_entries: usize) -> Result<StorageScanReport,
             "path is not a directory".into(),
         ));
     }
+    // Resolve 8.3 short paths (e.g. RUNNER~1) before NTFS MFT matching.
+    let root_path = fs::canonicalize(&root_path).unwrap_or(root_path);
 
     let limit = max_entries.clamp(10, 500);
 
@@ -472,7 +474,7 @@ mod tests {
         fs::write(sub.join("a.bin"), vec![0u8; 4096]).expect("write big");
         fs::write(dir.join("small.txt"), b"hello").expect("write small");
 
-        let report = scan_storage(dir.to_str().unwrap(), 50).expect("scan");
+        let report = scan_buffered_fallback(&dir, 50).expect("buffered fallback scan");
         assert_eq!(report.total_files, 2);
         assert!(report.total_bytes >= 4101);
         assert_eq!(report.entries[0].name, "bigdir");

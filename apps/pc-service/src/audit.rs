@@ -231,7 +231,30 @@ impl AuditStore {
                 f.write_all(b"\n")?;
                 f.sync_all()?;
             }
-            fs::rename(&tmp, &self.log_path)?;
+            // Windows Defender / indexers can briefly hold a handle right after sync_all();
+            // retry transient PermissionDenied during atomic creation.
+            let mut last_err = None;
+            for attempt in 0..6u32 {
+                match fs::rename(&tmp, &self.log_path) {
+                    Ok(()) => {
+                        last_err = None;
+                        break;
+                    }
+                    Err(e) if e.kind() == std::io::ErrorKind::PermissionDenied && attempt < 5 => {
+                        last_err = Some(e);
+                        std::thread::sleep(std::time::Duration::from_millis(
+                            25 * u64::from(attempt + 1),
+                        ));
+                    }
+                    Err(e) => {
+                        last_err = Some(e);
+                        break;
+                    }
+                }
+            }
+            if let Some(e) = last_err {
+                return Err(e.into());
+            }
         } else {
             let mut f = OpenOptions::new().append(true).open(&self.log_path)?;
             f.write_all(line.as_bytes())?;

@@ -103,7 +103,24 @@ pub fn is_strictly_contained_in(allowed_root: &Path, candidate: &Path) -> bool {
     let Ok(canon_candidate) = fs::canonicalize(candidate) else {
         return false;
     };
-    canon_candidate != canon_root && canon_candidate.starts_with(&canon_root)
+    #[cfg(windows)]
+    {
+        let root_norm = canon_root.to_string_lossy().to_ascii_lowercase();
+        let cand_norm = canon_candidate.to_string_lossy().to_ascii_lowercase();
+        if cand_norm == root_norm {
+            return false;
+        }
+        let prefix = if root_norm.ends_with('\\') {
+            root_norm
+        } else {
+            format!("{root_norm}\\")
+        };
+        cand_norm.starts_with(&prefix)
+    }
+    #[cfg(not(windows))]
+    {
+        canon_candidate != canon_root && canon_candidate.starts_with(&canon_root)
+    }
 }
 
 fn resolve_allow_listed_roots(selected: &[CleanupTargetId]) -> Vec<AllowListedRoot> {

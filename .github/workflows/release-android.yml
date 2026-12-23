@@ -159,6 +159,7 @@ jobs:
           VERSION_CODE="${GITHUB_RUN_NUMBER}"
           GRADLE_ARGS=(
             "--no-daemon"
+            "-PcompileSdkOverride=${ANDROID_COMPILE_SDK}"
             "-PappVersionName=${VERSION_NAME}"
             "-PappVersionCode=${VERSION_CODE}"
             "assembleRelease"
