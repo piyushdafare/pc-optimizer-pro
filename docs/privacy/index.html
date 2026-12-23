@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy Policy — ClearCore &amp; PC Optimizer Pro</title>
+  <meta name="description" content="Privacy Policy for ClearCore (Android, com.pcoptimizerpro.app) and PC Optimizer Pro (Windows). Local-first, zero cloud telemetry, zero ads.">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0b0f14;
+      --card: #121821;
+      --border: #223042;
+      --text: #e6edf3;
+      --muted: #9aa7b8;
+      --accent: #38bdf8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    main { max-width: 820px; margin: 0 auto; padding: 40px 20px 64px; }
+    h1 { font-size: 1.9rem; margin: 0 0 8px; letter-spacing: -0.02em; }
+    h2 { font-size: 1.25rem; margin: 28px 0 10px; border-bottom: 1px solid var(--border); padding-bottom: 6px; }
+    h3 { font-size: 1.05rem; margin: 18px 0 8px; color: #dbeafe; }
+    .meta {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 18px;
+      margin: 18px 0 26px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    .meta strong { color: var(--text); }
+    p, li { color: #d6dde7; }
+    ul { padding-left: 20px; }
+    li { margin-bottom: 8px; }
+    code {
+      background: #182230;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 1px 5px;
+      font-size: 0.9em;
+      color: #bae6fd;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    nav { margin-bottom: 18px; font-size: 0.9rem; }
+    footer {
+      margin-top: 40px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <nav><a href="../">&larr; ClearCore &amp; PC Optimizer Pro</a></nav>
+    <h1>Privacy Policy</h1>
+    <div class="meta">
+      <div><strong>Effective Date:</strong> December 24, 2026</div>
+      <div><strong>Developer / Publisher:</strong> Piyush Dafare</div>
+      <div><strong>Applications:</strong> <strong>ClearCore</strong> (Android, <code>com.pcoptimizerpro.app</code>) &amp; <strong>PC Optimizer Pro</strong> (Windows)</div>
+      <div><strong>Contact Email:</strong> <a href="mailto:raxstar011@gmail.com">raxstar011@gmail.com</a></div>
+      <div><strong>Source Code:</strong> <a href="https://github.com/piyushdafare/pc-optimizer-pro">github.com/piyushdafare/pc-optimizer-pro</a></div>
+    </div>
+
+    <h2>1. Core Privacy Principle: Local-First, Zero-Cloud</h2>
+    <p><strong>ClearCore</strong> (Android) and <strong>PC Optimizer Pro</strong> (Windows) are built to run <strong>entirely on your own device</strong>. We do <strong>not</strong> operate cloud telemetry servers, do <strong>not</strong> collect or sell personal data, do <strong>not</strong> embed advertising SDKs or analytics trackers, and do <strong>not</strong> upload your files, file names, installed app lists, process lists, browser history, or diagnostics anywhere.</p>
+
+    <h2>2. Information Processed Locally on Your Device</h2>
+
+    <h3>ClearCore (Android — <code>com.pcoptimizerpro.app</code>)</h3>
+    <ul>
+      <li><strong>App storage &amp; dormant-app stats (<code>StorageStatsManager</code>, <code>UsageStatsManager</code> / <code>PACKAGE_USAGE_STATS</code>):</strong> Read strictly on-device, and only after you explicitly grant Usage Access in Android Settings, to display per-app size breakdowns and surface unused apps inside the Storage &amp; App Auditor. This data never leaves your device.</li>
+      <li><strong>Media &amp; duplicate scanning (<code>MediaStore</code>, Photo Picker, Storage Access Framework):</strong> Media metadata and content hashes are computed locally to identify exact duplicate or large files. Only files you explicitly select and approve are deleted. ClearCore does <strong>not</strong> request <code>MANAGE_EXTERNAL_STORAGE</code> or call <code>killBackgroundProcesses()</code>.</li>
+      <li><strong>Optional Shizuku / Porter adapter:</strong> Disabled by default. Activated only if you install Shizuku or Porter and explicitly opt in for power-user cache maintenance (<code>pm trim-caches</code>).</li>
+      <li><strong>Local network access (<code>ACCESS_LOCAL_NETWORK</code>, Android 17+):</strong> Requested only when you open the optional PC Command Deck tab to discover or connect to your own paired Windows PC over local Wi-Fi.</li>
+      <li><strong>Camera (<code>CAMERA</code>):</strong> Optional. Requested only if you choose to scan a local PC pairing QR code. Camera frames are processed strictly in memory to decode the pairing URI and are never saved or transmitted.</li>
+      <li><strong>Battery, memory &amp; thermal status:</strong> Read locally from standard Android system APIs.</li>
+    </ul>
+
+    <h3>PC Optimizer Pro (Windows Desktop &amp; Service)</h3>
+    <ul>
+      <li><strong>System telemetry:</strong> CPU, memory breakdown, disk usage, NVMe/SATA health, temperatures, startup items, services, and power plans are processed strictly in local memory for live dashboards and health scoring.</li>
+      <li><strong>Audit logs &amp; restore points:</strong> Stored locally under <code>%ProgramData%\ApexOpt\audit\</code> so you can inspect and reverse changes made by the app.</li>
+      <li><strong>Optional LAN Companion Bridge:</strong> Disabled unless you pair a phone. Communication occurs directly over your <strong>local Wi-Fi network</strong> using mutually authenticated TLS 1.3 with pinned certificate keys. Device names are exchanged only after cryptographic authentication. No traffic routes through publisher servers.</li>
+      <li><strong>Auto-Updates:</strong> When checking for updates, PC Optimizer Pro contacts GitHub Releases (<code>github.com</code>) to fetch <code>latest.json</code> and Ed25519-signed installer payloads. GitHub processes standard HTTPS request metadata (such as IP address) under GitHub&rsquo;s own privacy policy.</li>
+    </ul>
+
+    <h2>3. Data Collection, Sharing &amp; Third Parties</h2>
+    <ul>
+      <li><strong>Data collected by the developer:</strong> None.</li>
+      <li><strong>Data sold or shared with third parties:</strong> None.</li>
+      <li><strong>Advertising or tracking SDKs:</strong> None.</li>
+      <li><strong>Future purchases:</strong> If optional paid features are offered in the future, payments will be processed by Google Play Billing (Android) or a Merchant of Record such as Paddle or Lemon Squeezy (Windows). We will not receive or store payment card details, and this policy will be updated before launch.</li>
+    </ul>
+
+    <h2>4. Data Retention &amp; Deletion</h2>
+    <p>All preferences, local logs, and device pairing keys live exclusively on your device:</p>
+    <ul>
+      <li><strong>Android (ClearCore):</strong> Clearing app storage or uninstalling ClearCore immediately removes all app preferences and pinned pairing keys.</li>
+      <li><strong>Windows (PC Optimizer Pro):</strong> Uninstalling the app and deleting <code>%ProgramData%\ApexOpt\</code> removes all local audit logs and pairing keys.</li>
+    </ul>
+
+    <h2>5. Children&rsquo;s Privacy</h2>
+    <p>These utility applications are not directed at children under 13 and do not knowingly collect any personal information from anyone.</p>
+
+    <h2>6. Changes &amp; Contact</h2>
+    <p>Updates to this policy will be posted at this URL with an updated Effective Date. For privacy questions or support requests, contact <strong>Piyush Dafare</strong> at <a href="mailto:raxstar011@gmail.com">raxstar011@gmail.com</a>.</p>
+
+    <footer>
+      <a href="../terms/">Terms of Service</a> · <a href="../">Home</a> · Contact: <a href="mailto:raxstar011@gmail.com">raxstar011@gmail.com</a>
+    </footer>
+  </main>
+</body>
+</html>
