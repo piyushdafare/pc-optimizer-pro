@@ -216,7 +216,7 @@ private fun ApexOptRootApp(
                         )
                         Spacer(modifier = Modifier.width(6.dp))
                         Text(
-                            text = "PC Optimizer Pro",
+                            text = "ClearCore",
                             style = MaterialTheme.typography.titleMedium,
                             fontWeight = FontWeight.Bold,
                         )

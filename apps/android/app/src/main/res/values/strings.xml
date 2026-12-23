@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">PC Optimizer Pro</string>
+    <string name="app_name">ClearCore</string>
     <string name="tab_overview">Overview</string>
     <string name="tab_storage">Storage</string>
     <string name="tab_media">Media</string>

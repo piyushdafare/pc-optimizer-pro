@@ -22,6 +22,10 @@
 -keepclassmembers class com.pcoptimizerpro.app.** {
     *** Companion;
 }
+-keepclasseswithmembers class com.pcoptimizerpro.app.** {
+    kotlinx.serialization.KSerializer serializer(...);
+}
+-keep,includedescriptorclasses class com.pcoptimizerpro.app.**$$serializer { *; }
 
 # Keep optional Shizuku / Porter adapter classes invoked via reflection
 -keep class com.pcoptimizerpro.app.adapter.** { *; }

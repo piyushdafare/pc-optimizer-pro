@@ -87,7 +87,12 @@ fun OverviewScreen(
                         verticalArrangement = Arrangement.spacedBy(6.dp),
                     ) {
                         Text(
-                            text = uiState.healthScore.summary,
+                            text = when {
+                                uiState.healthScore.score >= 85 -> "Great Condition"
+                                uiState.healthScore.score >= 70 -> "Good Condition"
+                                uiState.healthScore.score >= 50 -> "Needs Attention"
+                                else -> "Action Recommended"
+                            },
                             style = MaterialTheme.typography.titleSmall,
                             color = MaterialTheme.colorScheme.onSurface,
                         )
@@ -216,7 +221,7 @@ fun OverviewScreen(
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
                     Icon(Icons.Rounded.CleaningServices, contentDescription = null, tint = AccentBlue)
-                    Text("Play-Policy Cleanup Tools", style = MaterialTheme.typography.titleMedium)
+                    Text("Storage & Cleanup", style = MaterialTheme.typography.titleMedium)
                 }
                 MetricRow(
                     label = "Dormant apps (≥${uiState.dormantThresholdDays}d)",

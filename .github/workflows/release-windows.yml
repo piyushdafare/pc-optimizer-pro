@@ -163,19 +163,21 @@ jobs:
           if (-not $setupExe) {
             throw "Expected NSIS *-setup.exe in $nsisDir"
           }
-          Copy-Item -LiteralPath $setupExe.FullName -Destination $releaseDir -Force
+          $safeExeName = $setupExe.Name.Replace(' ', '.')
+          Copy-Item -LiteralPath $setupExe.FullName -Destination (Join-Path $releaseDir $safeExeName) -Force
 
           $sigFile = Get-ChildItem -Path $nsisDir -Filter '*-setup.exe.sig' | Select-Object -First 1
           $sigContent = ''
           if ($sigFile) {
-            Copy-Item -LiteralPath $sigFile.FullName -Destination $releaseDir -Force
+            $safeSigName = $sigFile.Name.Replace(' ', '.')
+            Copy-Item -LiteralPath $sigFile.FullName -Destination (Join-Path $releaseDir $safeSigName) -Force
             $sigContent = (Get-Content -LiteralPath $sigFile.FullName -Raw).Trim()
           }
 
           $tag = if ($env:GITHUB_REF_TYPE -eq 'tag') { $env:GITHUB_REF_NAME } else { 'pc-v1.0.0' }
           $version = $tag -replace '^pc-v', ''
           $repo = $env:GITHUB_REPOSITORY
-          $downloadUrl = "https://github.com/$repo/releases/download/$tag/$($setupExe.Name)"
+          $downloadUrl = "https://github.com/$repo/releases/download/$tag/$safeExeName"
 
           $latest = [ordered]@{
             version   = $version

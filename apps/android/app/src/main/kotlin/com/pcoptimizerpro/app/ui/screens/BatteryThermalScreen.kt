@@ -148,7 +148,7 @@ fun BatteryThermalScreen(
                     MetricRow("Total RAM", formatBytes(memory.totalBytes))
                 }
                 Text(
-                    text = "Android's kernel manages background memory automatically. ApexOpt never forcibly terminates other apps or advertises fake RAM boosts.",
+                    text = "Android's kernel manages background memory automatically. ClearCore never forcibly terminates other apps or advertises fake RAM boosts.",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )

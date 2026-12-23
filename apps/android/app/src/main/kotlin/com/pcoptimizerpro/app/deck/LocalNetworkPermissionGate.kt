@@ -25,7 +25,7 @@ object LocalNetworkPermissionRules {
 
     const val RATIONALE_COPY =
         "PC Deck needs Android 17 Local Network permission solely to discover your Windows PC over " +
-            "your private LAN and open an encrypted mTLS 1.3 session. ApexOpt never sends LAN data to the cloud."
+            "your private LAN and open an encrypted mTLS 1.3 session. ClearCore never sends LAN data to the cloud."
 
     const val DENIED_GUIDANCE =
         "Local Network access is denied. Automatic mDNS/UDP discovery is paused. You can re-enable " +
